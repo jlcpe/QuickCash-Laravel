@@ -23,7 +23,16 @@
         </div>
         {{-- User Roles --}}
         <div class="mt-4">
-            <x-password label="Clearance *" name="clearance" required autocomplete="clearance" />
+            <x-select.styled 
+                label="Clearance" 
+                name="clearance" 
+                :options="[
+                    ['name' => 'Employee', 'id' => 1],
+                    ['name' => 'Payroll Officer', 'id' => 2],
+                    ['name' => 'Administrator', 'id' => 3],
+                ]" 
+                select="label:name|value:id" 
+            />
         </div>
 
         <div class="flex items-center justify-end mt-4">
