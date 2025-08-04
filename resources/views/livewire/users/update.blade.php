@@ -21,6 +21,16 @@
             <div>
                 <x-password :label="__('Password')" wire:model="password_confirmation" rules />
             </div>
+            
+            <div>
+                <x-select.styled label="{{ __('Role') }} *" wire:model="user.clearance" required
+                :options="[
+                    ['name' => 'Employee', 'id' => 1],
+                    ['name' => 'Payroll Officer', 'id' => 2],
+                    ['name' => 'Administrator', 'id' => 3],
+                ]"
+                select="label:name|value:id" />
+            </div>
         </form>
         <x-slot:footer>
             <x-button type="submit" form="user-update-{{ $user?->id }}" loading="save">
