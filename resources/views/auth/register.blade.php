@@ -21,6 +21,10 @@
         <div class="mt-4">
             <x-password label="Confirm Password *" name="password_confirmation" required autocomplete="new-password" />
         </div>
+        {{-- User Roles --}}
+        <div class="mt-4">
+            <x-password label="Clearance *" name="clearance" required autocomplete="clearance" />
+        </div>
 
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md" href="{{ route('login') }}">

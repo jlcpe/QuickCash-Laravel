@@ -14,6 +14,7 @@ return new class () extends Migration {
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->string('clearance');
             $table->timestamps();
         });
 
@@ -31,10 +32,16 @@ return new class () extends Migration {
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
+
+        
     }
 
     public function down(): void
-    {
+    {   
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('clearance');
+        });
+
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
